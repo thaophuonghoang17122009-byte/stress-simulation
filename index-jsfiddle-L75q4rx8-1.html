@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle L75q4rx8</title>
+
+  <style>
+    
+  </style>
+
+  
+</head>
+<body>
+  <!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mô phỏng stress - Nhẹ/Vừa/Mạnh</title>
+  <style>
+    body { font-family: "Arial", sans-serif; text-align:center; padding:30px;}
+    h2 { margin-bottom:24px; }
+    .buttons { display:flex; gap:24px; justify-content:center; margin:20px 0; }
+    .btn {
+      padding:18px 34px; border-radius:12px; color:#fff; font-size:20px;
+      border:none; cursor:pointer; box-shadow:0 6px 12px rgba(0,0,0,0.08);
+    }
+    #light { background:#4CAF50; } /* xanh */
+    #medium { background:#FFC107; color:#222; } /* vàng */
+    #strong { background:#F44336; } /* đỏ */
+
+    .output { margin-top:28px; font-size:20px; font-weight:600; }
+    /* chart area */
+    #chartWrap { width:80%; max-width:700px; margin:26px auto; }
+  </style>
+</head>
+<body>
+  <h2>Chọn mức độ căng thẳng</h2>
+  <div class="buttons">
+    <button class="btn" id="light">Nhẹ</button>
+    <button class="btn" id="medium">Vừa</button>
+    <button class="btn" id="strong">Mạnh</button>
+  </div>
+
+  <div class="output" id="result">Chưa chọn mức căng thẳng</div>
+
+  <div id="chartWrap">
+    <canvas id="physioChart" width="700" height="300"></canvas>
+  </div>
+
+  <!-- Chart.js từ CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // dữ liệu mẫu cho 3 mức stress (nhịp tim, nhịp thở, adrenaline)
+    const profiles = {
+      "Nhẹ": { heart:[70,75,80], breath:[14,15,16], adrenal:[20,25,22], text:"Nhịp tim hơi tăng · Nhịp thở nhanh nhẹ · Adrenaline tăng nhẹ" },
+      "Vừa": { heart:[80,90,95], breath:[16,18,20], adrenal:[30,45,50], text:"Nhịp tim tăng rõ · Thở nhanh · Adrenaline tăng mạnh" },
+      "Mạnh": { heart:[110,120,130], breath:[22,26,30], adrenal:[70,85,95], text:"Nhịp tim rất nhanh · Thở gấp · Adrenaline đạt đỉnh" }
+    };
+
+    // khởi tạo Chart.js (line chart gồm 3 dataset)
+    const ctx = document.getElementById('physioChart').getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['T0','T1','T2'],
+        datasets: [
+          { label:'Nhịp tim (bpm)', data:[0,0,0], fill:false, tension:0.4 },
+          { label:'Nhịp thở (breaths/min)', data:[0,0,0], fill:false, tension:0.4 },
+          { label:'Adrenaline (relative)', data:[0,0,0], fill:false, tension:0.4 }
+        ]
+      },
+      options: {
+        responsive:true,
+        plugins: { legend: { position:'top' } },
+        scales: {
+          y: { beginAtZero:true }
+        }
+      }
+    });
+
+    // hàm cập nhật khi bấm nút
+    function updateProfile(level) {
+      const p = profiles[level];
+      document.getElementById('result').innerHTML = "<strong>Mức căng thẳng: " + level + "</strong><br>" + p.text;
+
+      chart.data.datasets[0].data = p.heart;
+      chart.data.datasets[1].data = p.breath;
+      chart.data.datasets[2].data = p.adrenal;
+      chart.update();
+    }
+
+    // gắn sự kiện
+    document.getElementById('light').addEventListener('click', ()=> updateProfile('Nhẹ'));
+    document.getElementById('medium').addEventListener('click', ()=> updateProfile('Vừa'));
+    document.getElementById('strong').addEventListener('click', ()=> updateProfile('Mạnh'));
+  </script>
+</body>
+</html>
+
+
+  <script>
+    
+  </script>
+</body>
+</html>
